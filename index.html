@@ -3,211 +3,319 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ansh Chaudhary | Cloud Engineer</title>
+<title>Ansh Chaudhary | Cloud & DevOps Engineer</title>
+<meta name="description" content="Ansh Chaudhary — Final Year B.Tech CSE @ MIET Meerut. AWS Academy Graduate – Cloud Architecting. Cloud & DevOps builder: Docker, Terraform, CI/CD, Prometheus. First Author, StockFlow research paper.">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0d1117; color: #e6edf3; line-height: 1.6; }
-  a { color: #FF9900; text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  :root{
+    --bg:#0a0e14; --bg2:#0d1220; --card:#111827; --card2:#0f1626;
+    --line:#1e293b; --line2:#263449;
+    --text:#e8eef7; --muted:#94a3b8; --muted2:#64748b;
+    --accent:#ff9900; --accent2:#ffb84d; --green:#34d399; --blue:#38bdf8; --violet:#a78bfa;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  ::selection{background:var(--accent);color:#0a0e14}
 
-  nav { background: #161b22; border-bottom: 1px solid #30363d; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; height: 60px; position: sticky; top: 0; z-index: 100; }
-  nav .logo { font-size: 18px; font-weight: 600; color: #FF9900; letter-spacing: 1px; }
-  nav ul { list-style: none; display: flex; gap: 2rem; }
-  nav ul li a { color: #8b949e; font-size: 14px; transition: color 0.2s; }
-  nav ul li a:hover { color: #FF9900; text-decoration: none; }
+  /* ---------- NAV ---------- */
+  nav{position:sticky;top:0;z-index:100;background:rgba(10,14,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1080px;margin:0 auto;padding:0 24px;height:64px;display:flex;justify-content:space-between;align-items:center}
+  .logo{font-size:19px;font-weight:800;letter-spacing:.4px;color:#fff}
+  .logo span{color:var(--accent)}
+  .logo small{display:block;font-size:10px;font-weight:600;letter-spacing:2.5px;color:var(--muted2);text-transform:uppercase}
+  nav ul{list-style:none;display:flex;gap:30px}
+  nav ul a{color:var(--muted);font-size:14px;font-weight:500;transition:color .2s}
+  nav ul a:hover{color:var(--accent);text-decoration:none}
 
-  .hero { text-align: center; padding: 90px 2rem 70px; border-bottom: 1px solid #21262d; }
-  .hero-badge { display: inline-block; background: #1c2d1c; border: 1px solid #2ea043; color: #3fb950; font-size: 13px; padding: 4px 14px; border-radius: 20px; margin-bottom: 20px; }
-  .hero h1 { font-size: 48px; font-weight: 700; color: #ffffff; margin-bottom: 8px; }
-  .hero h1 span { color: #FF9900; }
-  .hero .tagline { font-size: 20px; color: #8b949e; margin-bottom: 30px; }
-  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .btn-primary { background: #FF9900; color: #0d1117; padding: 10px 24px; border-radius: 6px; font-weight: 600; font-size: 14px; transition: background 0.2s; }
-  .btn-primary:hover { background: #e68a00; text-decoration: none; }
-  .btn-secondary { border: 1px solid #30363d; color: #e6edf3; padding: 10px 24px; border-radius: 6px; font-size: 14px; transition: border-color 0.2s; }
-  .btn-secondary:hover { border-color: #FF9900; text-decoration: none; }
+  /* ---------- HERO ---------- */
+  .hero{position:relative;overflow:hidden;background:
+    radial-gradient(900px 480px at 85% -10%,rgba(255,153,0,.16),transparent 60%),
+    radial-gradient(700px 420px at -10% 110%,rgba(56,189,248,.10),transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg));
+    border-bottom:1px solid var(--line)}
+  .hero-in{max-width:1080px;margin:0 auto;padding:96px 24px 84px;text-align:left}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(52,211,153,.10);border:1px solid rgba(52,211,153,.45);color:var(--green);font-size:13px;font-weight:600;padding:5px 16px;border-radius:999px;margin-bottom:26px}
+  .hero-badge i{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}
+  .hero h1{font-size:62px;line-height:1.05;font-weight:800;color:#fff;letter-spacing:-.5px}
+  .hero h1 .grad{background:linear-gradient(92deg,var(--accent),var(--accent2) 55%,#ffd28a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .role{font-size:21px;color:var(--text);margin-top:16px;font-weight:600}
+  .hero .role b{color:var(--accent)}
+  .hero .sub{font-size:16.5px;color:var(--muted);max-width:640px;margin-top:14px}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+  .btn{display:inline-block;padding:12px 28px;border-radius:8px;font-weight:700;font-size:14.5px;transition:transform .15s,box-shadow .15s,background .2s,border-color .2s}
+  .btn:hover{text-decoration:none;transform:translateY(-2px)}
+  .btn-primary{background:linear-gradient(180deg,var(--accent2),var(--accent));color:#16100a;box-shadow:0 8px 24px rgba(255,153,0,.25)}
+  .btn-ghost{border:1px solid var(--line2);color:var(--text);background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{border-color:var(--accent)}
+  .stats{display:flex;gap:0;flex-wrap:wrap;margin-top:56px;border:1px solid var(--line);border-radius:12px;background:rgba(17,24,39,.6);overflow:hidden;max-width:760px}
+  .stat{flex:1 1 160px;padding:18px 22px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none}
+  .stat .num{font-size:26px;font-weight:800;color:#fff}
+  .stat .num em{font-style:normal;color:var(--accent)}
+  .stat .lbl{font-size:12px;color:var(--muted);letter-spacing:.6px;text-transform:uppercase;margin-top:2px}
 
-  section { padding: 60px 2rem; max-width: 900px; margin: 0 auto; }
-  .section-label { font-size: 12px; letter-spacing: 2px; color: #FF9900; text-transform: uppercase; margin-bottom: 8px; }
-  .section-title { font-size: 28px; font-weight: 600; color: #ffffff; margin-bottom: 40px; }
+  /* ---------- SECTIONS ---------- */
+  section{max-width:1080px;margin:0 auto;padding:76px 24px 8px}
+  .sec-head{margin-bottom:38px}
+  .sec-label{font-size:12px;font-weight:700;letter-spacing:3px;color:var(--accent);text-transform:uppercase}
+  .sec-title{font-size:31px;font-weight:800;color:#fff;margin-top:6px}
+  .sec-title::after{content:"";display:block;width:56px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--accent),transparent);margin-top:12px}
 
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-  .about-card { background: #161b22; border: 1px solid #21262d; border-radius: 10px; padding: 24px; }
-  .about-card h3 { font-size: 15px; color: #FF9900; margin-bottom: 10px; }
-  .about-card p { font-size: 14px; color: #8b949e; line-height: 1.7; }
+  .about-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:14px;padding:26px;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:var(--line2);transform:translateY(-3px)}
+  .card h3{font-size:15px;color:var(--accent);margin-bottom:10px;letter-spacing:.3px}
+  .card p{font-size:14.5px;color:var(--muted)}
+  .card p b{color:var(--text)}
+  .dir{display:flex;flex-direction:column;gap:12px}
+  .dir .step{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:14.5px}
+  .dir .step .n{font-size:11px;font-weight:800;color:#0a0e14;background:var(--accent);border-radius:6px;padding:2px 8px;letter-spacing:.5px}
+  .dir .step.dim{opacity:.55}
+  .dir .step.dim .n{background:var(--muted2)}
 
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
-  .skill-card { background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 18px 16px; text-align: center; transition: border-color 0.2s; }
-  .skill-card:hover { border-color: #FF9900; }
-  .skill-icon { font-size: 28px; margin-bottom: 8px; }
-  .skill-name { font-size: 13px; color: #e6edf3; font-weight: 500; }
-  .skill-level { font-size: 11px; color: #8b949e; margin-top: 4px; }
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .skill{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:12px;padding:20px 14px;text-align:center;transition:border-color .2s,transform .2s}
+  .skill:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .skill .ic{font-size:27px;margin-bottom:9px}
+  .skill .nm{font-size:13.5px;font-weight:700;color:var(--text)}
+  .skill .lv{font-size:11.5px;color:var(--muted);margin-top:3px}
 
-  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .project-card { background: #161b22; border: 1px solid #21262d; border-radius: 10px; padding: 24px; transition: border-color 0.2s; }
-  .project-card:hover { border-color: #FF9900; }
-  .project-tag { display: inline-block; background: #1f2a1a; color: #3fb950; font-size: 11px; padding: 2px 10px; border-radius: 20px; margin-bottom: 12px; }
-  .project-card h3 { font-size: 16px; font-weight: 600; color: #ffffff; margin-bottom: 8px; }
-  .project-card p { font-size: 13px; color: #8b949e; line-height: 1.6; margin-bottom: 16px; }
-  .project-tech { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
-  .tech-pill { background: #1c2333; border: 1px solid #30363d; color: #8b949e; font-size: 11px; padding: 2px 10px; border-radius: 20px; }
-  .project-link { font-size: 13px; color: #FF9900; }
+  .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .project{display:flex;flex-direction:column}
+  .project.featured{grid-column:1 / -1;border-color:rgba(255,153,0,.45);background:linear-gradient(180deg,#16203a,var(--card2))}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.6px;padding:3px 11px;border-radius:999px;text-transform:uppercase}
+  .tag.devops{background:rgba(255,153,0,.13);color:var(--accent2);border:1px solid rgba(255,153,0,.4)}
+  .tag.aws{background:rgba(56,189,248,.10);color:var(--blue);border:1px solid rgba(56,189,248,.35)}
+  .tag.research{background:rgba(167,139,250,.12);color:var(--violet);border:1px solid rgba(167,139,250,.4)}
+  .tag.product{background:rgba(52,211,153,.10);color:var(--green);border:1px solid rgba(52,211,153,.35)}
+  .project h3{font-size:18px;font-weight:800;color:#fff;margin-bottom:8px}
+  .project p{font-size:14px;color:var(--muted);flex:1}
+  .pills{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+  .pill{background:#0b1220;border:1px solid var(--line2);color:#b6c2d4;font-size:11.5px;padding:3px 11px;border-radius:999px}
+  .plink{font-size:13.5px;font-weight:700}
+  .plink:hover{text-decoration:underline}
 
-  .hackathon-card { background: #161b22; border: 1px solid #21262d; border-left: 3px solid #FF9900; border-radius: 10px; padding: 24px; margin-bottom: 16px; }
-  .hackathon-card h3 { font-size: 16px; color: #ffffff; margin-bottom: 6px; }
-  .hackathon-card .meta { font-size: 12px; color: #8b949e; margin-bottom: 10px; }
-  .hackathon-card p { font-size: 13px; color: #8b949e; }
+  .certs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .cert{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:12px;padding:20px 22px;transition:border-color .2s}
+  .cert:hover{border-color:var(--line2)}
+  .cert .badge-ic{font-size:26px;line-height:1.2}
+  .cert h3{font-size:15px;color:#fff;font-weight:700}
+  .cert p{font-size:13px;color:var(--muted);margin-top:2px}
+  .cert .verify{font-size:12.5px;font-weight:700;margin-top:6px;display:inline-block}
 
-  .contact-box { background: #161b22; border: 1px solid #21262d; border-radius: 10px; padding: 40px; text-align: center; }
-  .contact-box p { color: #8b949e; margin-bottom: 24px; font-size: 15px; }
-  .contact-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-  .contact-link { display: flex; align-items: center; gap: 8px; background: #0d1117; border: 1px solid #30363d; color: #e6edf3; padding: 10px 20px; border-radius: 6px; font-size: 14px; transition: border-color 0.2s; }
-  .contact-link:hover { border-color: #FF9900; text-decoration: none; }
+  .contact-box{background:linear-gradient(135deg,rgba(255,153,0,.10),rgba(56,189,248,.06)),var(--card);border:1px solid var(--line2);border-radius:16px;padding:46px 40px;text-align:center;margin-bottom:10px}
+  .contact-box h3{font-size:24px;color:#fff;font-weight:800;margin-bottom:10px}
+  .contact-box p{color:var(--muted);font-size:15px;max-width:560px;margin:0 auto 28px}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 
-  footer { text-align: center; padding: 30px; border-top: 1px solid #21262d; color: #8b949e; font-size: 13px; }
+  footer{margin-top:76px;border-top:1px solid var(--line);padding:28px 24px;text-align:center;color:var(--muted2);font-size:13px}
+  footer b{color:var(--muted)}
 
-  @media (max-width: 640px) {
-    .hero h1 { font-size: 32px; }
-    .about-grid, .projects-grid { grid-template-columns: 1fr; }
-    nav ul { gap: 1rem; }
+  @media (max-width:720px){
+    .hero h1{font-size:40px}
+    .hero-in{padding:64px 20px 60px}
+    .about-grid,.projects-grid,.certs{grid-template-columns:1fr}
+    nav ul{gap:16px}
+    nav ul a{font-size:13px}
+    .stat{flex:1 1 40%}
   }
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="logo">AC ☁️</div>
-  <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+  <div class="nav-in">
+    <div class="logo">ANSH<span>.</span><small>Cloud · DevOps</small></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
 </nav>
 
-<div class="hero">
-  <div class="hero-badge">&#x1F7E2; Open to Opportunities — 2027 Batch</div>
-  <h1>Ansh <span>Chaudhary</span></h1>
-  <p class="tagline">B.Tech CSE Student · AWS Cloud Enthusiast · MIET Meerut</p>
-  <div class="hero-btns">
-    <a href="#projects" class="btn-primary">View Projects</a>
-    <a href="#contact" class="btn-secondary">Get in Touch</a>
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-badge"><i></i> Open to Internships · 2027 Batch</div>
+    <h1>Ansh <span class="grad">Chaudhary</span></h1>
+    <p class="role">Cloud &amp; DevOps Engineer in the making · <b>AWS Academy Graduate</b></p>
+    <p class="sub">Final-year B.Tech CSE student at MIET, Meerut. I build real systems on the cloud — monitoring APIs with Docker &amp; CI/CD, architectures that scale on AWS, and software people actually use every day.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="https://github.com/anshchaudhary289-prog" class="btn btn-ghost">GitHub</a>
+      <a href="https://www.linkedin.com/in/ansh-chaudhary-cse/" class="btn btn-ghost">LinkedIn</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">6<em>+</em></div><div class="lbl">Projects Built</div></div>
+      <div class="stat"><div class="num">12</div><div class="lbl">MongoDB Badges</div></div>
+      <div class="stat"><div class="num">60<em> hrs</em></div><div class="lbl">AWS Academy Course</div></div>
+      <div class="stat"><div class="num">45</div><div class="lbl">LeetCode Solved</div></div>
+    </div>
   </div>
-</div>
+</header>
 
 <section id="about">
-  <div class="section-label">About</div>
-  <div class="section-title">Who I Am</div>
+  <div class="sec-head">
+    <div class="sec-label">About</div>
+    <div class="sec-title">Who I Am</div>
+  </div>
   <div class="about-grid">
-    <div class="about-card">
-      <h3>&#x1F393; Education</h3>
-      <p>B.Tech in Computer Science & Engineering at MIET Meerut (AKTU), Batch 2023–2027. Currently in 7th Semester with a focus on cloud technologies.</p>
+    <div class="card">
+      <h3>THE SHORT VERSION</h3>
+      <p>B.Tech CSE (2023–2027) at <b>MIET, Meerut</b>. I started with backend development, fell for the cloud while completing the <b>AWS Academy Cloud Architecting</b> program, and now I am going all-in on <b>DevOps</b> — Docker, Terraform, CI/CD and monitoring. I am also the <b>first author of the StockFlow research paper</b> and the builder of DairyTrack, a live app used daily in a real business.</p>
     </div>
-    <div class="about-card">
-      <h3>&#x1F3AF; Focus Area</h3>
-      <p>Specializing in AWS Cloud Computing and aiming for a Cloud/DevOps engineering role. Actively studying AWS Solutions Architecture.</p>
-    </div>
-    <div class="about-card">
-      <h3>&#x1F4DA; Learning</h3>
-      <p>Enrolled in AWS Academy Cloud Architecting (Course ID: 156141). Working towards AWS Certified Solutions Architect — Associate.</p>
-    </div>
-    <div class="about-card">
-      <h3>&#x1F4BB; Interests</h3>
-      <p>Cloud Infrastructure, DevOps, Python scripting, and building scalable systems. Participated in hackathons exploring AI/ML APIs.</p>
+    <div class="dir">
+      <div class="step"><span class="n">NOW</span> Backend → Cloud foundations (AWS Academy Graduate)</div>
+      <div class="step"><span class="n">NEXT</span> DevOps — Docker · Terraform · CI/CD · Prometheus</div>
+      <div class="step dim"><span class="n">GOAL</span> Cloud Security Engineer</div>
     </div>
   </div>
 </section>
 
 <section id="skills">
-  <div class="section-label">Skills</div>
-  <div class="section-title">Tech Stack</div>
+  <div class="sec-head">
+    <div class="sec-label">Skills</div>
+    <div class="sec-title">Tech Stack</div>
+  </div>
   <div class="skills-grid">
-    <div class="skill-card">
-      <div class="skill-icon">☁️</div>
-      <div class="skill-name">AWS S3</div>
-      <div class="skill-level">Static Hosting, Storage</div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">🖥️</div>
-      <div class="skill-name">AWS EC2</div>
-      <div class="skill-level">Linux, Apache, Web Server</div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">🏗️</div>
-      <div class="skill-name">Cloud Architecting</div>
-      <div class="skill-level">VPC, IAM, Load Balancing</div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">🐍</div>
-      <div class="skill-name">Python</div>
-      <div class="skill-level">Scripting, APIs</div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">🔐</div>
-      <div class="skill-name">Cybersecurity</div>
-      <div class="skill-level">Basics, IAM Policies</div>
-    </div>
-    <div class="skill-card">
-      <div class="skill-icon">🤖</div>
-      <div class="skill-name">Gen AI APIs</div>
-      <div class="skill-level">Gemini API</div>
-    </div>
+    <div class="skill"><div class="ic">☁️</div><div class="nm">AWS</div><div class="lv">S3 · EC2 · RDS · ALB · ASG · VPC</div></div>
+    <div class="skill"><div class="ic">🐳</div><div class="nm">Docker</div><div class="lv">Multi-stage builds · Compose</div></div>
+    <div class="skill"><div class="ic">🏗️</div><div class="nm">Terraform</div><div class="lv">IaC · EC2 · S3 · Security Groups</div></div>
+    <div class="skill"><div class="ic">🔁</div><div class="nm">GitHub Actions</div><div class="lv">CI/CD Pipelines · GHCR</div></div>
+    <div class="skill"><div class="ic">📈</div><div class="nm">Prometheus</div><div class="lv">Metrics · Alerts · Grafana</div></div>
+    <div class="skill"><div class="ic">🐍</div><div class="nm">Python</div><div class="lv">FastAPI · Scripting · APIs</div></div>
+    <div class="skill"><div class="ic">🍃</div><div class="nm">MongoDB</div><div class="lv">12 Skill Badges · Atlas</div></div>
+    <div class="skill"><div class="ic">🐧</div><div class="nm">Linux</div><div class="lv">CLI · SSH · Apache</div></div>
+    <div class="skill"><div class="ic">🔀</div><div class="nm">Git &amp; GitHub</div><div class="lv">Branching · PRs · Daily commits</div></div>
+    <div class="skill"><div class="ic">🔐</div><div class="nm">Security Basics</div><div class="lv">IAM · Secrets Manager · CyberOps</div></div>
   </div>
 </section>
 
 <section id="projects">
-  <div class="section-label">Projects</div>
-  <div class="section-title">What I've Built</div>
-  <div class="projects-grid">
-    <div class="project-card">
-      <span class="project-tag">AWS</span>
-      <h3>S3 Static Portfolio Website</h3>
-      <p>Hosted a static portfolio website on AWS S3 with public access policy and static website hosting enabled. Configured bucket settings and deployed HTML/CSS files.</p>
-      <div class="project-tech">
-        <span class="tech-pill">AWS S3</span>
-        <span class="tech-pill">HTML/CSS</span>
-        <span class="tech-pill">Static Hosting</span>
-      </div>
-      <a href="https://github.com/anshchaudhary289-prog/aws-s3-portfolio" class="project-link">&#x1F517; View on GitHub</a>
-    </div>
-    <div class="project-card">
-      <span class="project-tag">AWS</span>
-      <h3>EC2 Web Server Deployment</h3>
-      <p>Launched an EC2 Linux instance, installed Apache web server, configured security groups for HTTP/SSH access, and deployed a basic web application.</p>
-      <div class="project-tech">
-        <span class="tech-pill">AWS EC2</span>
-        <span class="tech-pill">Linux</span>
-        <span class="tech-pill">Apache</span>
-        <span class="tech-pill">Security Groups</span>
-      </div>
-      <a href="https://github.com/anshchaudhary289-prog/aws-ec2-webserver" class="project-link">&#x1F517; View on GitHub</a>
-    </div>
+  <div class="sec-head">
+    <div class="sec-label">Projects</div>
+    <div class="sec-title">What I've Built</div>
   </div>
+  <div class="projects-grid">
 
-  <div style="margin-top: 40px;">
-    <div class="section-label" style="margin-bottom: 8px;">Hackathons</div>
-    <div class="hackathon-card">
-      <h3>HackerRank Orchestrate Hackathon</h3>
-      <div class="meta">June 2026 · Multi-modal AI System</div>
-      <p>Worked on a damage claim verification system using Google Gemini API for multi-modal input processing (image + text analysis). Built in Python as part of a team hackathon challenge.</p>
+    <div class="card project featured">
+      <div class="tags"><span class="tag devops">DevOps</span><span class="tag aws">Featured</span></div>
+      <h3>CloudOps Pulse — Service Health Monitoring Platform</h3>
+      <p>A production-style monitoring system built end to end: a FastAPI API that performs real health checks and tracks uptime, 14 passing tests, a multi-stage Docker build, Prometheus metrics with alert rules and a Grafana dashboard, GitHub Actions CI/CD publishing to GHCR, and Terraform that provisions the whole thing on AWS (EC2 + S3, ap-south-1).</p>
+      <div class="pills"><span class="pill">FastAPI</span><span class="pill">Docker</span><span class="pill">Terraform</span><span class="pill">Prometheus</span><span class="pill">GitHub Actions</span><span class="pill">AWS</span></div>
+      <a class="plink" href="https://github.com/anshchaudhary289-prog/Cloudops-Pulse">View on GitHub →</a>
     </div>
+
+    <div class="card project">
+      <div class="tags"><span class="tag product">Live Product</span></div>
+      <h3>DairyTrack — Milk Business Ledger PWA</h3>
+      <p>An offline-first progressive web app that runs a real milk business daily: per-customer rates, morning/evening entries, monthly hisab — synced through Firebase. I am the developer and the daily user.</p>
+      <div class="pills"><span class="pill">JavaScript</span><span class="pill">Firebase</span><span class="pill">PWA</span><span class="pill">GitHub Pages</span></div>
+      <a class="plink" href="https://anshchaudhary289-prog.github.io/DairyTrack/">Visit Live App →</a>
+    </div>
+
+    <div class="card project">
+      <div class="tags"><span class="tag research">Research</span></div>
+      <h3>StockFlow — AI Invoice &amp; Inventory Framework</h3>
+      <p>First author of a 9-page IEEE-format paper: GST-compliant invoice extraction with GSTIN validation (format + checksum + state match) and 5-level risk scoring for SME ERPs. Routing evaluation: 49/49 cases correct. Built with Team Auto-Stack.</p>
+      <div class="pills"><span class="pill">React</span><span class="pill">FastAPI</span><span class="pill">Gemini</span><span class="pill">Supabase</span></div>
+      <a class="plink" href="https://github.com/anshchaudhary289-prog/StockFlow">View on GitHub →</a>
+    </div>
+
+    <div class="card project">
+      <div class="tags"><span class="tag product">Hackathon</span></div>
+      <h3>FilterGuard — Filter Failure Prediction</h3>
+      <p>Team leader, Atomberg atomQUEST 2026. A software-only predictive prototype that estimates water-purifier filter failure risk 7 days ahead — Gradient Boosting model, test AUC 0.96, with a fail-safe alert at the 20% risk threshold.</p>
+      <div class="pills"><span class="pill">Python</span><span class="pill">Machine Learning</span><span class="pill">Gradient Boosting</span></div>
+      <a class="plink" href="https://github.com/anshchaudhary289-prog/atomquest-filterguard">View on GitHub →</a>
+    </div>
+
+    <div class="card project">
+      <div class="tags"><span class="tag devops">Full-Stack</span></div>
+      <h3>TaskFlow Pro — Project Graph Engine</h3>
+      <p>A task manager with a real graph engine underneath: cycle detection, topological sorting and critical-path analysis, so one delayed task shows its true effect on the deadline — no compounding errors.</p>
+      <div class="pills"><span class="pill">FastAPI</span><span class="pill">React</span><span class="pill">Graph Algorithms</span></div>
+      <a class="plink" href="https://github.com/anshchaudhary289-prog/taskflow-pro">View on GitHub →</a>
+    </div>
+
+    <div class="card project">
+      <div class="tags"><span class="tag aws">AWS</span></div>
+      <h3>AWS Capstone Architecture</h3>
+      <p>The AWS Academy capstone: a production-style setup with an Application Load Balancer, an Auto Scaling Group (2–4 EC2 instances, scaling at 60% CPU), RDS MySQL, and credentials kept in Secrets Manager — never in code.</p>
+      <div class="pills"><span class="pill">ALB</span><span class="pill">Auto Scaling</span><span class="pill">RDS MySQL</span><span class="pill">Secrets Manager</span></div>
+      <a class="plink" href="https://www.credly.com/go/ePUQI0jq">Verify Badge on Credly →</a>
+    </div>
+
+    <div class="card project">
+      <div class="tags"><span class="tag aws">AWS</span></div>
+      <h3>S3 Portfolio + EC2 Web Server</h3>
+      <p>Where it started: this very portfolio hosted on S3 with static website hosting, and a t2.micro EC2 instance running Apache over SSH with tight Security Groups (only ports 80 and 22 open).</p>
+      <div class="pills"><span class="pill">S3</span><span class="pill">EC2</span><span class="pill">Apache</span><span class="pill">Security Groups</span></div>
+      <a class="plink" href="https://github.com/anshchaudhary289-prog/aws-s3-portfolio">View on GitHub →</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="sec-head">
+    <div class="sec-label">Certifications</div>
+    <div class="sec-title">Verified Credentials</div>
+  </div>
+  <div class="certs">
+    <div class="cert"><div class="badge-ic">☁️</div><div>
+      <h3>AWS Academy Graduate — Cloud Architecting</h3>
+      <p>60-hour program · Issued June 2026</p>
+      <a class="verify" href="https://www.credly.com/users/ansh-chaudhary.7e8182e3">Verify on Credly →</a>
+    </div></div>
+    <div class="cert"><div class="badge-ic">🍃</div><div>
+      <h3>MongoDB — 12 Skill Badges</h3>
+      <p>Aggregation, schema design, Atlas security, Vector Search &amp; RAG · Aug 2025</p>
+      <a class="verify" href="https://www.credly.com/users/ansh-chaudhary.9253b3bf">Verify on Credly →</a>
+    </div></div>
+    <div class="cert"><div class="badge-ic">🤖</div><div>
+      <h3>EY × Microsoft — AI Skills Passport</h3>
+      <p>Issued October 2026</p>
+      <a class="verify" href="https://www.credly.com/users/ansh-chaudhary.e82d1873">Verify on Credly →</a>
+    </div></div>
+    <div class="cert"><div class="badge-ic">🛡️</div><div>
+      <h3>Cisco — Introduction to Cybersecurity</h3>
+      <p>Cisco Networking Academy · Aug 2025</p>
+      <a class="verify" href="https://www.credly.com/users/ansh-chaudhary.e82d1873">Verify on Credly →</a>
+    </div></div>
+    <div class="cert"><div class="badge-ic">🔐</div><div>
+      <h3>NIIT Foundation — CyberOps &amp; Professional Edge</h3>
+      <p>Cyber Suraksha Plus Program · Jul 2026</p>
+    </div></div>
+    <div class="cert"><div class="badge-ic">⚙️</div><div>
+      <h3>UiPath — Automation Developer Associate</h3>
+      <p>Training Diploma, ICT Academy Cohort 2 · Feb 2026</p>
+    </div></div>
   </div>
 </section>
 
 <section id="contact">
-  <div class="section-label">Contact</div>
-  <div class="section-title">Get In Touch</div>
+  <div class="sec-head">
+    <div class="sec-label">Contact</div>
+    <div class="sec-title">Get In Touch</div>
+  </div>
   <div class="contact-box">
-    <p>Currently looking for cloud engineering internships and placement opportunities for 2027 batch. Feel free to reach out!</p>
+    <h3>Looking for Cloud / DevOps internships for 2027</h3>
+    <p>I reply fast, I ship faster. If you are hiring interns who learn by building real things, let's talk.</p>
     <div class="contact-links">
-      <a href="mailto:anshchaudhary280@gmail.com" class="contact-link">📧 Email</a>
-      <a href="https://github.com/anshchaudhary289-prog" class="contact-link">💻 GitHub</a>
+      <a href="mailto:anshchaudhary280@gmail.com" class="btn btn-primary">Email Me</a>
+      <a href="https://www.linkedin.com/in/ansh-chaudhary-cse/" class="btn btn-ghost">LinkedIn</a>
+      <a href="https://github.com/anshchaudhary289-prog" class="btn btn-ghost">GitHub</a>
     </div>
   </div>
 </section>
 
 <footer>
-  <p>Built by Ansh Chaudhary · B.Tech CSE · MIET Meerut · 2027 Batch</p>
+  <p>Built &amp; hosted on <b>AWS S3</b> · © 2026 <b>Ansh Chaudhary</b> · B.Tech CSE, MIET Meerut · 2027 Batch</p>
 </footer>
 
 </body>
