@@ -2,11 +2,10 @@
 
 A personal portfolio website hosted on **AWS S3** using static website hosting — built and deployed by hand through the AWS Console during the AWS Academy Cloud Architecting course, then re-deployable in one command with the script in this repo.
 
-**The site itself:** a single self-contained `index.html` (322 lines, inline CSS, no build step, no dependencies) with a dark GitHub-style theme — hero, about, skills grid, projects, hackathons and contact sections.
+**The site itself:** a single self-contained `index.html` (inline CSS + a little vanilla JS, no build step, no dependencies) — redesigned in Dec 2026 with an animated aurora-glass look: floating glass nav, count-up stats, a bento projects grid and scroll-reveal sections.
 
-> **Live URL:** _Not recorded — the original deployment ran in an AWS Academy lab environment, which is temporary, so no live link is claimed here._
-> When the site is re-deployed to a personal AWS account, paste the S3 website endpoint here:
-> `http://<your-bucket-name>.s3-website.<region>.amazonaws.com`
+> **🌐 Live portfolio: https://anshchaudhary289-prog.github.io/aws-s3-portfolio/**
+> Served via GitHub Pages from this repo, so anyone can open it directly. (The original S3 deployment ran in a temporary AWS Academy lab environment; the same one-command `deploy.sh` flow below re-deploys it to a personal S3 bucket.)
 
 ---
 
